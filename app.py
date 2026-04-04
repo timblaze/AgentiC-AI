@@ -9,10 +9,12 @@ DEFAULT_KEY = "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"
 
 def get_ai_command(user_input, api_key):
     client = Groq(api_key=api_key)
-    system_msg = """
-    You are AgentiC. Convert requests into Windows CMD/PowerShell.
-    Tasks: Open/Delete apps, manage files, system diagnostics.
-    RETURN ONLY THE COMMAND. NO MARKDOWN. NO TALK.
+      system_msg = """
+      You are AgentiC. Convert requests into Windows PowerShell.
+      - DO NOT USE 'wmic'. 
+      - For uninstalls, use: Get-Package -Name "*name*" | Uninstall-Package
+      - For apps, use: Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* | Select-Object DisplayName
+        RETURN ONLY THE COMMAND.
     """
     chat = client.chat.completions.create(
         model="llama-3.3-70b-versatile",
